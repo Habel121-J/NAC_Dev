@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Client Side Pagination">
+        <lightning-datatable key-field="Id"
+                            columns={columns}
+                            hide-checkbox-column
+                            show-row-number-column
+                            row-number-offset={rowOffset}                            
+                            data={paginatedData}
+                            
+                            onsave={handleSave}>
+        </lightning-datatable>
+        <div class="slds-align_absolute-center slds-m-top_medium">
+            <lightning-button label="Previous" onclick={handlePrevious} disabled={isPreviousDisabled}></lightning-button>
+            <span class="slds-m-around_x-large"> {currentPage} of {totalPage}</span>
+            <lightning-button label="Next" onclick={handleNext} disabled={isNextDisabled}></lightning-button>
+        </div>
+    </lightning-card>
+</template>
+
+<!-- 
+
+    data ==> 50
+    pageSize
+    0 to 10
+
+-->
+
+<!-- <template>
+    <lightning-card title="Pagination Example">
+        <lightning-datatable key-field="Id" 
+                             columns={columns} 
+                             data={data}>
+        </lightning-datatable>
+        <div class="slds-align_absolute-center slds-m-top_medium">
+            <lightning-button label="Previous" onclick={handlePrevious} disabled={isPreviousDisabled}></lightning-button>
+            <span class="slds-m-horizontal_medium">Page {currentPage} of {totalPages}</span>
+            <lightning-button label="Next" onclick={handleNext} disabled={isNextDisabled}></lightning-button>
+        </div>
+
+    </lightning-card>
+</template>
+ -->
+
+
+
+
+
