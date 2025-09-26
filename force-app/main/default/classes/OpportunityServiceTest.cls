@@ -11,7 +11,7 @@ private class OpportunityServiceTest {
         OpportunityService oppService = new OpportunityService();
         Map<Id,Integer> countOfOpportunties=  oppService.countOfOpportunities(oppList);
         Test.stopTest();
-        Assert.areEqual(expected, actual)
+        Assert.areEqual(expected, actual);
     }
 
     @IsTest
