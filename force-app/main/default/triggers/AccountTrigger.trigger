@@ -1,6 +1,5 @@
-trigger AccountTrigger on Account(after update, after insert,  before update,before insert) {
-
-    
-        new BaseTriggerHandler().execute();
+trigger AccountTrigger on Account(after update, after insert, after delete,  before update,before insert) {    
+        new AccountTriggerHandler().execute();
+        //sdsd
 
 }

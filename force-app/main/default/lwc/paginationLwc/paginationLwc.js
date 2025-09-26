@@ -1,5 +1,5 @@
 import { LightningElement,wire } from 'lwc';
-import getContacts from '@salesforce/apex/DataHelper.getContacts'
+import getCons from '@salesforce/apex/GetAccountRelatedContacts.getAccCons'
 
 const columns = [{label : 'Name', fieldName : 'Name', type : 'text', displayReadOnlyIcon : true, editable: false},
                  {label : 'Email', fieldName : 'Email', type : 'email', editable:true},
@@ -20,9 +20,13 @@ export default class PaginationLwc extends LightningElement {
         console.log('event',event.detail.draftValues);
     }
 
+    connectedCallback(){
+
+        console.log('connectedcallback');
+    }
     
 
-    @wire(getContacts)
+    @wire(getCons)
     contacts({data,error}){  
         if(data){
             console.log('data-->',data);

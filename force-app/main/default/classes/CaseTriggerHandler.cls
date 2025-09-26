@@ -1,40 +1,37 @@
 public class CaseTriggerHandler extends BaseTriggerHandler {
-    public override void beforeUpdate(){
-        this.updateContactOnCase();
+    public override void afterInsertOrUpdate(){
+        this.accountsWithOpenCases(Trigger.New);
     }    
 
-    public void updateContactOnCase(){
-        List<case> caseToUpdate = new List<Case>();
-        List<Case> cases = (List<Case>)Trigger.new;
-        Map<Id,Case> oldCases = (Map<Id,Case>)Trigger.oldMap;
+    
+    private  List<Id> accountsWithOpenCase(List<Case> case){
+        if(case.isEmpty() || case == null){
+            return new List<Id>();
+        }
+
         Set<Id> accIds = new Set<Id>();
-        Map<Id,Id> mapOfCons = new Map<Id,Id>();
-        
-        for(Case cs: cases){
-            if(String.isNotBlank(cs.AccountId) && String.isBlank(cs.ContactId) ||
-              oldCases?.get(cs.Id)?.AccountId <> cs?.AccountId)
-            {
-
+        Map<Id,Integer> mapOfCases = new Map<Id,Integer>();
+        for(Case cs : case){
+            if(cs.AccountId <> null){
                 accIds.add(cs.AccountId);
-
             }
         }
 
-        for(Account acc : [SELECT Id,(Select Id,AccountId FROM Contacts ORDER BY CreatedDate DESC LIMIT 1) FROM Account]){
-           if(acc.contacts.size() > 0){
-                mapOfCons.put(acc.Id,acc.contacts[0].Id);
-           }
-
-        }
-
-        for(Case cs : cases){
-            cs.ContactId = mapOfCons.get(cs.AccountId);
-            
+        for(AggregateResult ag : [SELECT COUNT(Id)cnt,AccountId FROM Case WHERE Status <> 'Closed']){            
+            mapOfCases.put((Id)ag.get('AccountId'), (Integer)ag.get('cnt'));          
         }
         
+        List<Id> accIdsToReturn = new List<Id>();
 
-    }
+        for(Id accIds : mapOfCases.keySet()){
+            if(mapOfCases.get(accIds) >=5 ){
+                accIdsToReturn.add(accIds);
+            }
 
+        }
+        return accIdsToReturn;
+
+    } 
 
 
 

@@ -10,7 +10,6 @@ export default class LmsPublisher extends LightningElement {
 
 
     handleClick(event){
-
         const obj = this.template.querySelector('lightning-input').value;
         const payload = {message : obj};
 

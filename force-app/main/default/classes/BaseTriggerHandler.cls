@@ -1,6 +1,6 @@
 public virtual class BaseTriggerHandler {
-    List<SObject> newRecords = Trigger.new;
-    Map<Id,SObject> oldRecords = Trigger.oldMap;
+    protected List<SObject> newRecords = Trigger.new;
+    protected Map<Id,SObject> oldRecords = Trigger.oldMap;
 
 
     public class TriggerException extends Exception{

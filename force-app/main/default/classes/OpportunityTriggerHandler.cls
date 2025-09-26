@@ -1,14 +1,13 @@
 public class OpportunityTriggerHandler {
 
     
+    
 
 public void updateCountOnAccount(List<Opportunity> oppList, Map<Id,Opportunity> oldRecords){
    
-
+    
 
 }
-
-
 
 //TO update records
 public static void updateRecentAmount(List<Opportunity> oppList){

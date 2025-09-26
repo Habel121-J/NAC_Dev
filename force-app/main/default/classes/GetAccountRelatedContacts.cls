@@ -11,10 +11,12 @@ public  class  GetAccountRelatedContacts {
             throw new AuraHandledException(e.getMessage());
         }
     }
+
+
     
     @AuraEnabled(cacheable=true)
-    public static List<Contact> getAccCons(Id recordId){
-       return [SELECT Id,Name,Email, Title FROM Contact WHERE AccountId =:recordId];
+    public static List<Contact> getAccCons(){
+       return [SELECT Id,Name,Email, Title FROM Contact];
     }
 
     @AuraEnabled

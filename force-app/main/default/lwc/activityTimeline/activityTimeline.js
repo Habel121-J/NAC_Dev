@@ -38,7 +38,6 @@ export default class ActivityTimeline extends LightningElement {
 
     @wire(fetchContacts, {isBoolean : this.firstData})
     wiredContacts(data,error){
-
         if(data){
 
             console.log('secon wire --->',JSON.stringify(data));
