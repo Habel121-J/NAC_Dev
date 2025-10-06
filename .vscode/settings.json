@@ -9,5 +9,6 @@
     "javascript": true,
     "css": true,
     "html": true
-  }
+  },
+  "salesforce.einsteinForDevelopers.enable": false
 }
