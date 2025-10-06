@@ -71,7 +71,7 @@ export default class MetadataEditor extends LightningElement {
         var result = {}
         try {
             for (let i = 0; i <= 30; i++) {
-                result = await this.checkDeployStatus(jobId)
+                result = await this.checkDeployStatus(  )
                 console.log('result: ', JSON.stringify(result))
                 if (result.status.toLowerCase() === 'pending' || result.status.toLowerCase() === 'inprogress') {
                     this.titleText = 'Deployment In Progress'
