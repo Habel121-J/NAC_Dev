@@ -29,10 +29,7 @@ export default class DynamicDataTable extends LightningElement {
                 .then(async records =>{
                     console.log('records--->'+JSON.stringify(records));
                     // this.data = records
-                    let tempData = await this.buildData(records)
-                    console.log('tempData-->',tempData);
-                    this.data = tempData;
-
+                    
                     
                 }).catch(error =>{
                     console.log('error fetching records',error);

@@ -10,19 +10,19 @@ public  class  AccountTriggerHandler extends BaseTriggerHandler {
 
     protected override void afterInsert(){
 
-        // sendAccountToExternal(Trigger.New);
-        if(Trigger.isInsert || Trigger.isUpdate){
+g        // // sendAccountToExternal(Trigger.New);
+        // if(Trigger.isInsert || Trigger.isUpdate){
 
-            for(Contact con : Trigger.New){
-                if(con.AccountId <> null || con.AccountId <> oldRecords?.get(con.AccountId)){
-                    accIds.add(con.AccountId);
-                }
-                if(String.isNotBlank(oldRecords?.get(con.AccountId))){
-                    accIds.add(con.AccountId);
-                }
+        //     for(Contact con : Trigger.New){
+        //         if(con.AccountId <> null || con.AccountId <> oldRecords?.get(con.AccountId)){
+        //             accIds.add(con.AccountId);
+        //         }
+        //         if(oldRecords.get(con.Id).AccountId <> null){
+        //             accIds.add(con.AccountId);
+        //         }
 
-            }
-        }
+        //     }
+        // }
     }
 
 
